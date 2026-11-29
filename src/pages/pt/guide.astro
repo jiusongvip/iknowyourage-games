@@ -1,0 +1,223 @@
+---
+// Guide — Portuguese version of the English /guide/ page. Same standalone
+// layout as guide.astro (head, styling and footer mirror ContentPage);
+// the copy is rewritten for Brazil, not translated: examples come from the
+// 30-question Brazilian memory pack (327 questions in total for /pt/).
+import { PAGES, CONTENT_SLUGS, pagePath } from '../../i18n/pages.mjs';
+
+const site = 'https://iknowyourage.games';
+const canonical = site + '/pt/guide/';
+const metaTitle = 'Sei Sua Idade: como funciona — Guia completo das camadas da memória';
+const metaDesc =
+  'Guia completo do Sei Sua Idade: como jogar, como o palpite por probabilidade estreita a sua idade, o que são as camadas da memória e a resposta decisiva, dicas para um palpite mais certeiro e perguntas frequentes. Com as 30 perguntas de memórias brasileiras, são 327 perguntas no total.';
+
+const steps = [
+  'Toque em «Começar» na página inicial em português. Você verá modas do passado, coisas da escola e do dia a dia, gírias e muito mais — uma lembrança de cada vez.',
+  'Para cada uma, escolha o quanto você conhece — usou, viu, só ouviu o nome ou não conhece de jeito nenhum — ou a resposta que combina com você. De vez em quando aparecem perguntas de quiz.',
+  'Se você não conhece ou não se lembra de algo, escolha honestamente «Não conheço» ou «Não sei». Respostas honestas deixam o palpite mais preciso, não mais fraco.',
+  'As perguntas se adaptam às suas respostas e param quando o jogo está confiante — entre 12 e 45 perguntas. Então ele diz a sua idade, uma única vez, e mostra as lembranças que entregaram você.',
+];
+
+const tips = [
+  'Responda com honestidade. O palpite é construído a partir do que você realmente conhece — fingir que reconhece algo só adiciona ruído.',
+  'Use «Não conheço» sem medo. Não conhecer algo é uma prova de verdade: descarta de forma limpa as idades que cresceram com aquilo.',
+  'Responda pensando em como era na época, não no que você aprendeu depois. Conhecer um clássico pela reprise e ter crescido com ele são sinais diferentes, então escolha a opção que combina com o seu primeiro contato com aquilo.',
+  'Espere que as perguntas mudem no caminho. Respostas misturadas significam um sinal de geração misturado, então o jogo continua perguntando — isso é normal, e no fim há um único palpite de qualquer jeito.',
+];
+
+const faq = [
+  {
+    q: 'Como o jogo adivinha minha idade?',
+    a: 'Cada pergunta está ligada aos anos em que algo fez sucesso e às idades de quem melhor conhecia aquilo. O jogo mantém uma probabilidade para cada idade de 6 a 85 anos, atualiza a cada resposta e pergunta em seguida o que mais estreitaria o resultado, até estar confiante para dar o palpite.',
+  },
+  {
+    q: 'Quantas perguntas ele faz?',
+    a: 'Entre 12 e 45. Se suas respostas apontam claramente para uma geração, ele para mais cedo; se forem misturadas, continua perguntando. Há um único palpite, no final.',
+  },
+  {
+    q: 'O que são as camadas da memória?',
+    a: 'Na tela de resultado, suas respostas são desenhadas como camadas da memória — camadas dos anos 1970 aos 2020, empilhadas como estratos geológicos. A camada com mais «fósseis» (coisas que você conhecia e usava) costuma ser a década em que você cresceu.',
+  },
+  {
+    q: 'O que é a resposta decisiva?',
+    a: 'Uma resposta é destacada como a decisiva: aquela que mais estreitou sua faixa de idade. Muitas vezes é algo pequeno — o primeiro console, o primeiro celular ou o mensageiro que você usou — que prende você a um período bem mais estreito do que um filme famoso que todo mundo viu.',
+  },
+  {
+    q: 'E se eu responder «Não conheço» muitas vezes?',
+    a: 'Isso também é informação útil — não conhecer algo é uma pista. Responder honestamente gera um palpite melhor do que forçar uma resposta. Se quase tudo for desconhecido, as camadas ficam em branco e o palpite será aproximado.',
+  },
+  {
+    q: 'O Sei Sua Idade é grátis? Preciso de uma conta?',
+    a: 'Sim, é totalmente grátis e não precisa de cadastro. Funciona inteiramente no seu navegador, e suas respostas e a idade que ele adivinha nunca são enviadas a um servidor nem guardadas em lugar nenhum.',
+  },
+];
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  inLanguage: 'pt',
+  mainEntity: faq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+});
+---
+
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <title>{metaTitle}</title>
+    <meta name="description" content={metaDesc} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={site + '/guide/'} />
+    <link rel="alternate" hreflang="ja" href={site + '/ja/guide/'} />
+    <link rel="alternate" hreflang="pt" href={canonical} />
+    <link rel="alternate" hreflang="x-default" href={site + '/guide/'} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="I Know Your Age" />
+    <meta property="og:title" content={metaTitle} />
+    <meta property="og:description" content={metaDesc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="pt_PT" />
+    <meta property="og:image" content={site + '/icon.webp'} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={metaTitle} />
+    <meta name="twitter:description" content={metaDesc} />
+    <meta name="twitter:image" content={site + '/icon.webp'} />
+    <link rel="icon" href="/icon.webp" type="image/webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@700;800;900&family=Noto+Sans+SC:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #221d19;
+        --bg: #f3ead9;
+        --display: 'Dela Gothic One', 'M PLUS Rounded 1c', 'Noto Sans SC', sans-serif;
+        --font: 'M PLUS Rounded 1c', 'Noto Sans SC', 'Hiragino Maru Gothic ProN', 'Hiragino Sans', sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; min-height: 100vh; padding: 28px 14px 48px;
+        font-family: var(--font); font-weight: 700; line-height: 1.6;
+        color: var(--ink); background: var(--bg);
+      }
+      .content-wrap {
+        max-width: 640px; margin: 0 auto; padding: 26px 24px 28px;
+        background: #fffdf7; border: 2px solid var(--ink); border-radius: 14px;
+        box-shadow: 0 10px 22px -12px rgba(60, 40, 20, 0.45);
+      }
+      .content-top {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        margin-bottom: 18px; flex-wrap: wrap;
+      }
+      .content-top a.brand {
+        font-family: var(--display); font-size: 17px; color: var(--ink); text-decoration: none;
+      }
+      a.play-btn {
+        background: #ffc93c; border: 2px solid var(--ink); border-radius: 999px;
+        padding: 6px 16px; color: var(--ink); text-decoration: none; font-weight: 900; font-size: 14px;
+      }
+      h1 { font-family: var(--display); font-size: 26px; line-height: 1.35; margin: 0 0 14px; }
+      h2 { font-family: var(--display); font-size: 19px; margin: 26px 0 8px; }
+      p, li { font-size: 15px; line-height: 1.75; }
+      ul, ol { padding-left: 22px; margin: 8px 0; }
+      .content-foot { margin-top: 30px; border-top: 2px dashed rgba(34, 29, 25, 0.25); padding-top: 16px; }
+      .content-foot nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+      .content-foot nav a {
+        border: 2px solid var(--ink); border-radius: 999px; padding: 4px 13px;
+        text-decoration: none; color: var(--ink); font-weight: 800; font-size: 13.5px; background: #fff3c4;
+      }
+    </style>
+    <script type="application/ld+json" set:html={jsonLd} />
+    <script defer src="https://www.pvuv.ai/f.js" data-api="https://in.pvuv.ai" data-site="VLLpaSJf"></script>
+  </head>
+  <body>
+    <main class="content-wrap">
+      <div class="content-top">
+        <a class="brand" href="/pt/">Sei Sua Idade</a>
+        <a class="play-btn" href="/pt/">Jogar</a>
+      </div>
+      <article>
+        <h1>Como o Sei Sua Idade funciona: o guia completo das camadas da memória</h1>
+        <p>
+          Sei Sua Idade é um jogo de navegador gratuito que adivinha sua idade exata a partir das
+          lembranças da cultura pop com que você cresceu. Ele nunca pergunta seu ano de nascimento.
+          Em vez disso, pergunta sobre o que você lembra — os desenhos que você assistia, os jogos
+          que jogava, as coisas que todo mundo tinha na escola — e transforma essas respostas em um
+          único palpite. A edição em português traz 30 perguntas originais de memórias brasileiras,
+          como os gibis da Turma da Mônica, o Castelo Rá-Tim-Bum, o Xou da Xuxa e a bolacha Trakinas,
+          somando 327 perguntas. Este guia explica como jogar, como o palpite funciona e o que
+          significam as camadas da memória na sua tela de resultado.
+        </p>
+
+        <h2>Como jogar</h2>
+        <ol>
+          {steps.map((s) => <li>{s}</li>)}
+        </ol>
+
+        <h2>Como funciona o palpite</h2>
+        <p>
+          Nos bastidores, o jogo mantém uma probabilidade para cada idade de 6 a 85 anos. Cada uma
+          das 327 perguntas está ligada aos anos em que aquela coisa fez sucesso e às idades de quem
+          melhor a conhecia — então cada resposta aumenta a probabilidade de algumas idades e diminui
+          a de outras. O medidor de certeza no topo mostra o quanto essas probabilidades se
+          concentraram: quanto mais estreita a faixa de idades prováveis, maior a porcentagem.
+        </p>
+        <p>
+          A próxima pergunta é sempre escolhida para ser a que mais deve estreitar a faixa. Se você
+          responder «Não sei» várias vezes seguidas, o jogo intercala uma pergunta mais ampla, de
+          perfil ou de vida em casa, para conferir o básico por outro ângulo. Quando o jogo está
+          confiante o bastante, ele para — em algum ponto entre 12 e 45 perguntas — e faz seu único
+          palpite. Não há segunda chance: um jogo, um palpite.
+        </p>
+
+        <h2>O que são as camadas da memória?</h2>
+        <p>
+          Na tela de resultado, suas respostas são desenhadas como camadas da memória — camadas dos
+          anos 1970 aos 2020, empilhadas como estratos geológicos. Cada coisa que você conhecia e
+          usava vira um «fóssil» na camada da sua década. A camada com mais fósseis costuma ser a
+          década em que você cresceu, porque as lembranças formadas na infância e na adolescência são
+          as mais densas.
+        </p>
+        <p>
+          Uma resposta é destacada como a decisiva: aquela que mais estreitou sua faixa de idade.
+          Muitas vezes é algo pequeno e específico — o primeiro console, um Master System da Tectoy,
+          o primeiro celular ou a época em que você completava o álbum de figurinhas da Copa prende
+          você a um período bem mais estreito do que um filme famoso que todo mundo viu.
+        </p>
+
+        <h2>Dicas para um palpite mais certeiro</h2>
+        <ul>
+          {tips.map((t) => <li>{t}</li>)}
+        </ul>
+
+        <h2>Perguntas frequentes</h2>
+        {faq.map((f) => (
+          <>
+            <p><strong>{f.q}</strong></p>
+            <p>{f.a}</p>
+          </>
+        ))}
+
+        <p>
+          Pronto para testar? <a href="/pt/">Jogar Sei Sua Idade</a> — grátis, sem cadastro, e leva
+          só alguns minutos.
+        </p>
+      </article>
+      <footer class="content-foot">
+        <nav>
+          {CONTENT_SLUGS.map((s) => (
+            <a href={pagePath('pt', s)}>{PAGES.pt[s].nav}</a>
+          ))}
+        </nav>
+      </footer>
+    </main>
+  </body>
+</html>
